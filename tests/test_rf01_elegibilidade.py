@@ -54,3 +54,30 @@ def test_usuario_com_pendencia_lanca_emprestimo_recusado():
     # Act & Assert
     with pytest.raises(EmprestimoRecusadoError):
         calculadora.validar_emprestimo("GRADUACAO", 0, 1, True)
+
+
+def test_graduacao_acima_do_limite_4_livros_lanca_emprestimo_recusado():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+
+    # Act & Assert
+    with pytest.raises(EmprestimoRecusadoError):
+        calculadora.validar_emprestimo("GRADUACAO", 3, 1, False)
+
+
+def test_pos_acima_do_limite_6_livros_lanca_emprestimo_recusado():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+
+    # Act & Assert
+    with pytest.raises(EmprestimoRecusadoError):
+        calculadora.validar_emprestimo("POS", 4, 2, False)
+
+
+def test_professor_acima_do_limite_11_livros_lanca_emprestimo_recusado():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+
+    # Act & Assert
+    with pytest.raises(EmprestimoRecusadoError):
+        calculadora.validar_emprestimo("PROFESSOR", 10, 1, False)
