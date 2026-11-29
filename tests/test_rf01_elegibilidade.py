@@ -1,4 +1,6 @@
-from src.calculadora_emprestimo import CalculadoraEmprestimo
+import pytest
+
+from src.calculadora_emprestimo import CalculadoraEmprestimo, EmprestimoRecusadoError
 
 
 def test_graduacao_limite_inferior_retorna_prazo_15_dias():
@@ -43,3 +45,12 @@ def test_professor_limite_exato_10_livros_retorna_prazo_45_dias():
 
     # Assert
     assert resultado == 45
+
+
+def test_usuario_com_pendencia_lanca_emprestimo_recusado():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+
+    # Act & Assert
+    with pytest.raises(EmprestimoRecusadoError):
+        calculadora.validar_emprestimo("GRADUACAO", 0, 1, True)
