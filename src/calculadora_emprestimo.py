@@ -4,6 +4,12 @@ class EmprestimoRecusadoError(Exception):
 
 class CalculadoraEmprestimo:
     def validar_emprestimo(self, perfil, livros_atuais, livros_solicitados, possui_pendencia):
+        if perfil not in ("GRADUACAO", "POS", "PROFESSOR"):
+            raise ValueError("Perfil invalido")
+        if livros_atuais < 0:
+            raise ValueError("Livros atuais nao pode ser negativo")
+        if livros_solicitados <= 0:
+            raise ValueError("Livros solicitados deve ser maior que zero")
         if possui_pendencia:
             raise EmprestimoRecusadoError("Usuario possui pendencia")
         if perfil == "POS":
