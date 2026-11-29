@@ -7,10 +7,14 @@ class CalculadoraEmprestimo:
         if possui_pendencia:
             raise EmprestimoRecusadoError("Usuario possui pendencia")
         if perfil == "POS":
-            return 30
-        if perfil == "PROFESSOR":
-            return 45
-        return 15
+            limite, prazo = 5, 30
+        elif perfil == "PROFESSOR":
+            limite, prazo = 10, 45
+        else:
+            limite, prazo = 3, 15
+        if livros_atuais + livros_solicitados <= limite:
+            return prazo
+        raise EmprestimoRecusadoError("Limite de livros excedido")
 
     def calcular_multa(self, dias_atraso, perfil):
         return 0.0
