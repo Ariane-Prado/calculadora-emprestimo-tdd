@@ -1,5 +1,11 @@
+class EmprestimoRecusadoError(Exception):
+    pass
+
+
 class CalculadoraEmprestimo:
     def validar_emprestimo(self, perfil, livros_atuais, livros_solicitados, possui_pendencia):
+        if possui_pendencia:
+            raise EmprestimoRecusadoError("Usuario possui pendencia")
         if perfil == "POS":
             return 30
         if perfil == "PROFESSOR":
