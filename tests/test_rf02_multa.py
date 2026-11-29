@@ -1,3 +1,4 @@
+import pytest
 from src.calculadora_emprestimo import CalculadoraEmprestimo
 
 
@@ -107,3 +108,33 @@ def test_multa_respeita_teto_com_atraso_muito_alto():
 
     # Assert
     assert resultado == 150.0
+
+
+def test_multa_dias_negativos_lanca_erro():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+    dias_atraso = -1
+
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.calcular_multa(dias_atraso, "GRADUACAO")
+
+
+def test_multa_perfil_nulo_lanca_erro():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+    dias_atraso = 5
+
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.calcular_multa(dias_atraso, None)
+
+
+def test_multa_perfil_desconhecido_lanca_erro():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+    dias_atraso = 5
+
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.calcular_multa(dias_atraso, "VISITANTE")
