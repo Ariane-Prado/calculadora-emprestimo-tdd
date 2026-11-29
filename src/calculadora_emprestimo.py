@@ -2,4 +2,7 @@ class CalculadoraEmprestimo:
     def calcular_multa(self, dias_atraso, perfil):
         if dias_atraso <= 3:
             return 0.0
-        return dias_atraso * 2.50
+        if dias_atraso <= 10:
+            return dias_atraso * 2.50
+        dias_excedentes = dias_atraso - 10
+        return (10 * 2.50) + (dias_excedentes * 5.00)
