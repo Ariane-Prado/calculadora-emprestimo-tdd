@@ -81,3 +81,48 @@ def test_professor_acima_do_limite_11_livros_lanca_emprestimo_recusado():
     # Act & Assert
     with pytest.raises(EmprestimoRecusadoError):
         calculadora.validar_emprestimo("PROFESSOR", 10, 1, False)
+
+
+def test_livros_atuais_negativo_lanca_value_error():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.validar_emprestimo("GRADUACAO", -1, 1, False)
+
+
+def test_livros_solicitados_zero_lanca_value_error():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.validar_emprestimo("GRADUACAO", 0, 0, False)
+
+
+def test_livros_solicitados_negativo_lanca_value_error():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.validar_emprestimo("POS", 1, -2, False)
+
+
+def test_perfil_nulo_lanca_value_error():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.validar_emprestimo(None, 0, 1, False)
+
+
+def test_perfil_desconhecido_lanca_value_error():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+
+    # Act & Assert
+    with pytest.raises(ValueError):
+        calculadora.validar_emprestimo("EXTERNO", 0, 1, False)
