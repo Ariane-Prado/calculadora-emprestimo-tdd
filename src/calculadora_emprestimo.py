@@ -5,4 +5,5 @@ class CalculadoraEmprestimo:
         if dias_atraso <= 10:
             return dias_atraso * 2.50
         dias_excedentes = dias_atraso - 10
-        return (10 * 2.50) + (dias_excedentes * 5.00)
+        multa = (10 * 2.50) + (dias_excedentes * 5.00)
+        return min(multa, 150.0)
