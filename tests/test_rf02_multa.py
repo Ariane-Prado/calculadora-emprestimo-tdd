@@ -71,3 +71,39 @@ def test_multa_com_34_dias_antes_do_teto():
 
     # Assert
     assert resultado == 145.0
+
+
+def test_multa_atinge_teto_exato_com_35_dias():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+    dias_atraso = 35
+
+    # Act
+    resultado = calculadora.calcular_multa(dias_atraso, "GRADUACAO")
+
+    # Assert
+    assert resultado == 150.0
+
+
+def test_multa_respeita_teto_com_36_dias():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+    dias_atraso = 36
+
+    # Act
+    resultado = calculadora.calcular_multa(dias_atraso, "POS")
+
+    # Assert
+    assert resultado == 150.0
+
+
+def test_multa_respeita_teto_com_atraso_muito_alto():
+    # Arrange
+    calculadora = CalculadoraEmprestimo()
+    dias_atraso = 100
+
+    # Act
+    resultado = calculadora.calcular_multa(dias_atraso, "PROFESSOR")
+
+    # Assert
+    assert resultado == 150.0
